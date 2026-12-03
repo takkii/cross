@@ -75,7 +75,8 @@ No stopped thread. Cannot move
 This may occur if the clicked position is shifted when debugging the UI icon.
 
 exit
- sudok@shzqagzen  ~  GitHub  existed  cross  bin  dev   
+
+# cd ./cross/bin
 ❯ ruby .\doc-ai
 
 Type help to see the error message!
