@@ -1,19 +1,16 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
-
-# frozen_englishing_literal: true
-
 # vim: filetype=ruby
 
 require 'readline'
 
-lib = File.expand_path('lib', __dir__)
+lib = File.expand_path('../lib', __FILE__)
 $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 class Speak
   def self.communicate
     puts ''
-    puts 'Type help to see the error message!'
+    puts 'ヘルプと入力すると検索したいエラーメッセージ一覧を表示します！'
     puts ''
   end
 end
@@ -28,10 +25,10 @@ end
 
 # Search words
 begin
-  english = %w[discconect ECONNREFUSED code_number Stopped].map!(&:freeze).freeze
-  help = %w[help exit].map!(&:freeze).freeze
+  japanese = %w[切断 サービス拒否 コード番号 停止].map!(&:freeze).freeze
+  help = %w[ヘルプ 出口].map!(&:freeze).freeze
 
-  WORDS = (english + help).map!(&:freeze).freeze
+  WORDS = (help + japanese).map!(&:freeze).freeze
 
   Readline.completion_proc = proc { |word|
     WORDS.grep(/\A#{Regexp.quote word}/)
@@ -50,15 +47,15 @@ begin
       puts 'ERROR MESSAGE'.center(60, '-')
 
       puts "
-discconect
+切断
 
-ECONNREFUSED
+サービス拒否
 
-code_number
+コード番号
 
-Stopped
+停止
 
-When finished, type exit
+終了するとき、出口と入力します
 
 "
 
@@ -78,55 +75,59 @@ When finished, type exit
       end
 
     # rdbg disconnect.
-    elsif line.match?(english[0])
+    elsif line.match?(japanese[0])
       puts ''
-      puts 'Debug adapter discconected'
+      puts 'デバッグアダプターが切断されました'
       puts ''
-      puts 'Connection with rdbg has been broken.'
+      puts 'rdbg との接続が切断されました。'
       puts ''
       print '> '
 
-    elsif line.match?(english[1])
+    elsif line.match?(japanese[1])
       puts ''
 
       ECONNREFUSED = <<~EOS.chomp
         Couldn't connect to 127.0.0.1:38698: ECONNREFUSED
 
-        On cross,
+        cross 上で、
 
-        This is the message that appears when you start for the first time.
+        初回起動時に表示されるメッセージです。
 
-        If you start multiple times, the message will not flow.
+        複数回起動するとメッセージは流れなくなります。
 
-        The above error message is occurred on Ubuntu20.04 and Windows11 home.
+        Ubuntu20.04、Windows11 homeで上記のエラーメッセージが発生します。
 
-        It did not occur on MacOS Sonoma.
+        MacOS Sonoma では発生しませんでした。
       EOS
 
       puts ECONNREFUSED
       puts ''
 
     # exit code
-    elsif line.match?(english[2])
+    elsif line.match?(japanese[2])
       puts ''
       puts 'rdbg exited with code [number]'
       puts ''
-      puts '1. Depending on the function, dependent libraries may need to be resolved.'
+      puts '1. 依存ライブラリを解決する必要がある場合があります。'
       puts ''
-      puts '10. Please check on the terminal whether the program can output.'
+      puts '10. プログラムが出力できるかターミナル上で確認してください。'
       puts ''
       print '> '
+
     # exit code
-    elsif line.match?(english[3])
+    elsif line.match?(japanese[3])
       puts ''
-      puts 'No stopped thread. Cannot move'
+      puts '停止したスレッドはありません。 動けない'
       puts ''
-      puts 'This may occur if the clicked position is shifted when debugging the UI icon.'
+      puts 'UIのアイコンでデバッグ操作するとき、'
+      puts 'クリックした位置がずれていると発生することがあります。'
       puts ''
       print '> '
     else
       puts ''
       puts 'There are no registered words. Check the command!'
+      puts ''
+      puts '登録されている単語はありません。 コマンドを確認してみよう！'
       puts ''
       print '> '
     end
@@ -140,7 +141,7 @@ rescue StandardError => e
 # Ruby ensure is Java Exception of finally.
 ensure
   puts ''
-  puts 'When finished, type exit!'
+  puts '終了するとき、出口と入力します'
   puts ''
 end
 
