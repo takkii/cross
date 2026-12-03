@@ -1,14 +1,17 @@
+#!/usr/bin/env ruby
 # frozen_string_literal: true
+# -*- coding: utf-8 -*-
+# vim: filetype=ruby
+
+require 'bmi'
+require 'persona'
+
+lib = File.expand_path('../lib', __FILE__)
+$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 # The new instance will be deleted after process ends.
 class MiniTestFile
   attr_reader :mini_test
-
-  # Default encoding utf8, Encoding change here.
-  def encoding_style
-    Encoding.default_internal = 'UTF-8'
-    Encoding.default_external = 'UTF-8'
-  end
 
   def initialize
     encoding_style
@@ -19,13 +22,13 @@ class MiniTestFile
     output = /#{input}/o
 
     if ARGV[0].nil?
-      @mini_test = require "#{File.dirname(__FILE__)}/error/error_en.rb"
+      @mini_test = require '../lib/error_en'
     elsif ja.match(output) || {}[:match]
-      @mini_test = require "#{File.dirname(__FILE__)}/error/error_ja.rb"
+      @mini_test = require '../lib/error_ja'
     elsif en.match(output) || {}[:match]
-      @mini_test = require "#{File.dirname(__FILE__)}/error/error_en.rb"
+      @mini_test = require '../lib/error_en'
     else
-      @mini_test = puts 'Please enter ja or en as an argument.'
+      @mini_test = puts 'Please enter ja/en as an argument.'
     end
   end
 
@@ -38,9 +41,10 @@ end
 begin
   MiniTestFile.new.remove
 rescue StandardError => e
-  puts e.backtrace
+  puts "#{e.backtrace}"
+  tanraku_execute
 ensure
-  GC.compact
+  GC.auto_compact
 end
 
 __END__
