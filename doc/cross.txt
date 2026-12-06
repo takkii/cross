@@ -13,8 +13,6 @@ gem install debug
 
 gem install readapt
 
-※ UNIX environment is recommended
-
 *cross Wiki English*
 
 https://github.com/takkii/cross/wiki/manual
@@ -72,46 +70,30 @@ Plug 'takkii/cross', { 'do': 'bundle update' }
 
 ==============================================================================
 
-The condition is that cross/command.vim is applied as source.
+※ neoruby-debugger is still in its original, as-configured state.
 
-" Run :checkhealth
-:CH
+" Vim-Plug
+command PLI :PlugInstall
+command PLU :PlugUpdate
 
-" Run :UpdateRemotePlugins
-:UP
+" PATH
+command CH :checkhealth
+command UP :UpdateRemotePlugins
 
-" Run :Mason
-:MA
+" Mason
+command MA :Mason
+command LS :LspInfo
 
-" Run :LspInfo
-:LS
+" Defx-Icon
+command DefxF :Defx -columns=icons:filename:type
 
-"Install the plugin with vim-plug
-:PLI
-
-" Update the plugin in vim-plug
-:PLU
-
-" Stop cursor at line, breakpoint
-:BreakPoint
-
-" start debug UI
-:UIOpen
-
-" Select 1 after starting debugging
-:Debug
-
-" Using, zoltraak.
-:CON
-
-" UI hidden
-:UIToggle
-
-" Release debug UI
-:UIClose
-
-" No UI, interactive
-:RPOpen
+" nvim-dap | UI
+command Debug :lua require('dap').continue()
+command BreakPoint :lua require('dap').toggle_breakpoint()
+command RPOpen :lua require('dap').repl.open()
+command UIOpen :lua require('dapui').open()
+command UIClose :lua require('dapui').close()
+command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
 
