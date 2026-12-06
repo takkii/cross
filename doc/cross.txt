@@ -1,9 +1,9 @@
 *cross*
 
-version: 2026/05/30
+version: 2026/12/06
 Author: Takayuki Kamiyama
 mail: karuma.reason@gmail.com
-License: MIT
+License: Vim
 
 ==============================================================================
 
@@ -50,14 +50,14 @@ lua require('cross').setup {
     detached = true,
     cwd = nil,
   },
-  -- Use anyenv, Other Paths, / rails / bundle / readapt / rackup / rspec / rake / 
+  -- Use anyenv, Other Paths, / rails / bundle / readapt / rackup / rspec / rake /
   rails = {
     home = os.getenv("HOME"),
     path = home .. '/.anyenv/envs/rbenv/shims/rails',
     -- rails = home .. '/.rbenv/shims/rails'
     -- rails = '/usr/local/bin/rails'
     -- rails = 'rails.bat'
-    -- ... 
+    -- ...
   },
 }
 
@@ -101,6 +101,9 @@ The condition is that cross/command.vim is applied as source.
 " Select 1 after starting debugging
 :Debug
 
+" Using, zoltraak.
+:CON
+
 " UI hidden
 :UIToggle
 
@@ -109,6 +112,30 @@ The condition is that cross/command.vim is applied as source.
 
 " No UI, interactive
 :RPOpen
+
+==============================================================================
+
+" .file and zoltraak are specified with their default.
+command PLI :PlugInstall
+command PLU :PlugUpdate
+
+" PATH
+command CH :checkhealth
+command URP :UpdateRemotePlugins
+
+" Mason
+command MA :Mason
+
+" Defx-Icon
+command DefxF :Defx -columns=icons:filename:type
+
+" nvim-dap | UI
+command CON :lua require('dap').continue()
+command BreakPoint :lua require('dap').toggle_breakpoint()
+command RPOpen :lua require('dap').repl.open()
+command UIOpen :lua require('dapui').open()
+command UIClose :lua require('dapui').close()
+command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
 
@@ -124,5 +151,14 @@ The condition is that cross/command.vim is applied as source.
 10. run sinatra:use rdbg
 11. run sinatra:use readapt
 12. run sinatra:use readapt and rdbg
+
+==============================================================================
+
+# Please Delete file, debug-*.gemspec folder path.
+C:/Ruby34-x64/lib/ruby/gems/3.4.0/specifications/debug-1.11.0.gemspec
+
+# Install, derivative version.
+cd ~/.neovim/plugged/cross/derivative
+gem install debug-1.12.0.gem
 
 ==============================================================================
