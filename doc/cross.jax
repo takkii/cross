@@ -13,8 +13,6 @@ gem install debug
 
 gem install readapt
 
-※ UNIX環境を推奨します。
-
 *cross Wiki 日本語*
 
 https://github.com/takkii/cross/wiki/Japanese
@@ -72,51 +70,34 @@ Plug 'takkii/cross', { 'do': 'bundle update' }
 
 ==============================================================================
 
-※ cross/command.vimをsourceで適用していることが条件です。
+※ neoruby-debugger、構成時のままです。
 
-" :checkhealthを実行します
-:CH
+" Vim-Plug
+command PLI :PlugInstall
+command PLU :PlugUpdate
 
-" :UpdateRemotePluginsを実行します
-:UP
+" PATH
+command CH :checkhealth
+command UP :UpdateRemotePlugins
 
-" :Masonを実行します
-:MA
+" Mason
+command MA :Mason
+command LS :LspInfo
 
-" :LspInfoを実行します
-:LS
+" Defx-Icon
+command DefxF :Defx -columns=icons:filename:type
 
-"vim-plugでプラグインをインストール
-:PLI
-
-" vim-plug内プラグインを更新
-:PLU
-
-" 行にカーソルを停止、ブレークポイント
-:BreakPoint
-
-" デバッグUI起動
-:UIOpen
-
-" デバッグ起動後、1を選ぶ
-:Debug
-
-" zoltraak指定
-:CON
-
-" UI 非表示
-:UIToggle
-
-" デバッグUI解除
-:UIClose
-
-" UIなし、インタラクティブ
-:RPOpen
-
+" nvim-dap | UI
+command Debug :lua require('dap').continue()
+command BreakPoint :lua require('dap').toggle_breakpoint()
+command RPOpen :lua require('dap').repl.open()
+command UIOpen :lua require('dapui').open()
+command UIClose :lua require('dapui').close()
+command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
 
-" .file、zoltraakを初期値で指定しています。
+" .fileは、zoltraakを初期値で指定しています。
 command PLI :PlugInstall
 command PLU :PlugUpdate
 
