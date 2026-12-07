@@ -1,6 +1,6 @@
 *cross*
 
-version: 2026/12/06
+version: 2026/12/07
 Author: Takayuki Kamiyama
 mail: karuma.reason@gmail.com
 License: Vim
@@ -140,7 +140,7 @@ command UIToggle :lua require('dapui').toggle()
 C:/Ruby34-x64/lib/ruby/gems/3.4.0/specifications/debug-1.11.0.gemspec
 
 # 派生版をインストールします。
-cd ~/.neovim/plugged/cross/derivative
-gem install debug-1.12.0.gem
+cd ~/.neovim/plugged/cross/derivative/gems
+gem install debug-1.12.0.gem または gem install debug-2.0.0.gem
 
 ==============================================================================
