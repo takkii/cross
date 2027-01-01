@@ -1,5 +1,7 @@
 *cross*
 
+|cross/neoruby-debugger|
+
 version: 2027/01/01
 Author: Takayuki Kamiyama
 mail: postmaster@pieceofshop.sakura.ne.jp
@@ -13,7 +15,7 @@ gem install debug
 
 gem install readapt
 
-*cross Wiki 日本語*
+| cross Wiki 日本語 |
 
 https://github.com/takkii/cross/wiki/Japanese
 
@@ -21,7 +23,7 @@ https://github.com/takkii/cross/wiki/Japanese
 
 *設定例*
 
-" cross | neovim/init.vim
+| cross: neovim/init.vim |
 
 " vim-plugを利用中。
 if filereadable(expand('~/.neovim/plugged/cross/plugins/command.vim'))
@@ -65,7 +67,7 @@ lua require('dapui').setup()
 
 *依存ライブラリ解消*
 
-" 依存ライブラリをインストールしていないときに実行する
+| 依存ライブラリをインストールしていないときに実行する |
 Plug 'takkii/cross', { 'do': 'bundle update' }
 
 ==============================================================================
