@@ -136,11 +136,7 @@ command UIToggle :lua require('dapui').toggle()
 
 ==============================================================================
 
-# Please Delete file, debug-*.gemspec folder path.
-C:/Ruby34-x64/lib/ruby/gems/3.4.0/specifications/debug-1.11.0.gemspec
-
-# Install, derivative version.
-cd ~/.neovim/plugged/cross/derivative/gems
-gem install debug-1.12.0.gem or gem install gem install debug-2.0.0.gem
+# Please reading URL Links.
+https://gist.github.com/takkii/36b7a1264218c32fdeab5603c1c553cf
 
 ==============================================================================
