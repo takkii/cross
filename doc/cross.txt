@@ -1,8 +1,8 @@
 *cross*
 
-version: 2026/12/07
+version: 2027/01/01
 Author: Takayuki Kamiyama
-mail: karuma.reason@gmail.com
+mail: postmaster@pieceofshop.sakura.ne.jp
 License: Vim
 
 ==============================================================================
