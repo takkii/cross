@@ -1,3 +1,5 @@
+==============================================================================
+
 *cross*
 
 |cross/neoruby-debugger|
@@ -15,7 +17,7 @@ gem install debug
 
 gem install readapt
 
-| cross Wiki English |
+|cross Wiki: English|
 
 https://github.com/takkii/cross/wiki/manual
 
@@ -23,7 +25,7 @@ https://github.com/takkii/cross/wiki/manual
 
 *Setting Example*
 
-| cross | neovim/init.vim |
+|cross: neovim/init.vim|
 
 " using vim-plug.
 if filereadable(expand('~/.neovim/plugged/cross/plugins/command.vim'))
@@ -67,7 +69,7 @@ lua require('dapui').setup()
 
 *Dependency library removal*
 
-" Execute when dependent libraries are not installed
+|Execute when dependent libraries are not installed|
 Plug 'takkii/cross', { 'do': 'bundle update' }
 
 ==============================================================================
